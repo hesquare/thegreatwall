@@ -379,10 +379,11 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🛡️ 推荐装备套装 (Equipment Sets)</div>
-          <div class="card-sub">随关卡进度平滑替换</div>
+          <div class="card-title">🛡️ 推荐装备套装 (Equipment Sets · Tier 3 实测校准版)</div>
+          <div class="card-sub">后期毕业已同步全 49 套官方属性与 YouTube 实测</div>
         </div>
         <div class="sets-grid">${setsHtml}</div>
+        ${h.gearNote ? `<div class="desc-callout" style="margin-top:9px;border-left-color:#d97706;background:#fffbeb;color:#92400e;font-size:12.5px;"><strong>✓ 套装校准说明：</strong>${esc(h.gearNote)}</div>` : ""}
       </div>
 
       <div class="card">
