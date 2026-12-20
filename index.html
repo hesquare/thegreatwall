@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Heroes of History 联盟攻略工作站</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' text-anchor='middle' font-size='16' font-weight='900' fill='white' font-family='sans-serif'>H</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">HoH</span>
+      <span>Heroes of History 本地攻略工作站</span>
+    </div>
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="heroes">⚔️ 英雄配装与万神殿</button>
+      <button class="nav-tab" data-tab="finder">🔍 装备 / 圣物反查器</button>
+      <button class="nav-tab" data-tab="allied">🏛️ 盟友文化逐步骤建城</button>
+      <button class="nav-tab" data-tab="atlantis">🌊 亚特兰蒂斯战术台</button>
+      <button class="nav-tab" data-tab="roster">⭐ 我的英雄池与资料库</button>
+    </nav>
+    <div class="nav-right">
+      <span id="rosterCountPill" class="roster-pill" title="查看已收藏的英雄池">⭐ 已收藏: 0</span>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 1: HEROES ==================== -->
+    <section id="tab-heroes" class="tab-panel active">
+      <div class="filter-bar">
+        <input id="heroSearch" class="input search-input" type="search" placeholder="搜索英雄名 / 圣物 / 套装..." />
+        <div class="chip-group" id="starChips">
+          <button class="chip active" data-star="all">全部 (5★+4★)</button>
+          <button class="chip" data-star="5">5★ 传奇</button>
+          <button class="chip" data-star="4">4★ 史诗</button>
+        </div>
+        <select id="tierFilter" class="select">
+          <option value="all">全部梯队</option>
+          <option value="S+">S+ 梯队</option>
+          <option value="S">S 梯队</option>
+          <option value="A+">A+ 梯队</option>
+          <option value="A">A 梯队</option>
+          <option value="B+">B+ 梯队</option>
+          <option value="B">B 梯队</option>
+          <option value="C+">C+ 梯队</option>
+          <option value="C">C 梯队</option>
+        </select>
+        <select id="colorFilter" class="select">
+          <option value="all">全部颜色</option>
+          <option value="Red">红色 Red</option>
+          <option value="Blue">蓝色 Blue</option>
+          <option value="Green">绿色 Green</option>
+          <option value="Yellow">黄色 Yellow</option>
+          <option value="Purple">紫色 Purple</option>
+        </select>
+        <select id="classFilter" class="select">
+          <option value="all">全部职业</option>
+          <option value="Defender">防御者 Defender</option>
+          <option value="Healer">治疗者 Healer</option>
+          <option value="Area Attacker">范围输出 Area Attacker</option>
+          <option value="Single Striker">单体爆发 Single Striker</option>
+          <option value="Supporter">辅助 Supporter</option>
+          <option value="Manipulator">控制 Manipulator</option>
+        </select>
+        <button id="ownedOnlyBtn" class="chip owned-chip">⭐ 仅看我的英雄</button>
+        <span id="heroCountBadge" class="count-badge">加载中...</span>
+      </div>
+      <div class="heroes-layout">
+        <div id="heroesList" class="heroes-list-pane"></div>
+        <div id="heroDetail" class="hero-detail-pane"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GEAR & RELIC FINDER ==================== -->
+    <section id="tab-finder" class="tab-panel">
+      <div class="finder-wrap">
+        <div class="finder-inner">
+          <div class="subtab-bar">
+            <button class="btn btn-primary" id="finderModeGear">🛡️ 装备胚子反查（谁最适合穿这件装备？）</button>
+            <button class="btn" id="finderModeRelic">🏺 圣物反查（哪个英雄最契合这个圣物？）</button>
+            <button class="chip owned-chip" id="finderOwnedOnly" style="margin-left:auto;">⭐ 仅看我的英雄</button>
+          </div>
+
+          <!-- Reverse Gear Finder -->
+          <div id="gearFinderPanel" class="card">
+            <div class="card-head">
+              <div class="card-title">输入刚刷到的装备词条</div>
+              <div class="card-sub">自动匹配全部 116 位 5★/4★ 英雄（核心副词条 ★ 权重更高）</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:5px;">1. 选择装备部位</div>
+                <div class="chip-group" id="fgSlotChips">
+                  <button class="chip active" data-slot="hand">Hand 手部</button>
+                  <button class="chip" data-slot="garment">Garment 胸甲</button>
+                  <button class="chip" data-slot="hat">Hat 头部</button>
+                  <button class="chip" data-slot="neck">Neck 项链</button>
+                  <button class="chip" data-slot="ring">Ring 戒指</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:5px;">2. 主属性 (Main Stat)</div>
+                <select id="fgMainStat" class="select" style="min-width:190px;"></select>
+              </div>
+              <div style="flex:1;min-width:260px;">
+                <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:5px;">3. 勾选拥有的副属性（可多选 1–3 条）</div>
+                <div class="chip-group" id="fgSubChips"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relic Finder -->
+          <div id="relicFinderPanel" class="card" style="display:none;">
+            <div class="card-head">
+              <div class="card-title">选择或搜索圣物名称</div>
+              <div class="card-sub">按 AllClash PRO 匹配度 % 排序</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="rfSearch" class="input" style="width:240px;" type="search" placeholder="输入圣物英文名筛选..." />
+              <select id="rfSelect" class="select" style="min-width:280px;"></select>
+            </div>
+          </div>
+
+          <div id="finderResultsMeta" style="font-size:13px;font-weight:700;color:#475569;"></div>
+          <div id="finderResults" class="finder-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ALLIED CULTURES STUDIO ==================== -->
+    <section id="tab-allied" class="tab-panel">
+      <div class="allied-topbar">
+        <label style="font-weight:800;font-size:13px;">选择盟友文化方案：</label>
+        <select id="strategySelect" class="select" style="min-width:260px;font-weight:700;"></select>
+        <span id="strategyMeta" style="font-size:12px;color:#475569;"></span>
+        <div class="cal-strip" id="calendarStrip"></div>
+      </div>
+      <div class="allied-workspace">
+        <!-- Left Timeline -->
+        <aside class="timeline-pane">
+          <div class="timeline-controls">
+            <button id="prevStepBtn" class="btn btn-sm">◀ 上一步</button>
+            <span id="stepCounter" style="font-size:12px;font-weight:800;color:#334155;">1 / 1</span>
+            <button id="nextStepBtn" class="btn btn-sm btn-primary">下一步 ▶</button>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </aside>
+
+        <!-- Center Stage (Interactive 2D Grid OR Note/Research) -->
+        <section class="stage-pane">
+          <div class="stage-header">
+            <div>
+              <div id="stageStepTitle" style="font-weight:800;font-size:14.5px;">加载中...</div>
+              <div id="stageStepSub" style="font-size:11.5px;color:#94a3b8;"></div>
+            </div>
+            <div id="gridTools" style="display:flex;gap:6px;align-items:center;">
+              <button id="toggleDiffBtn" class="btn btn-sm btn-primary">高亮本步变更: 开</button>
+              <button id="toggleRemovedBtn" class="btn btn-sm">显示拆除轮廓: 开</button>
+              <button id="zoomInBtn" class="btn btn-sm">＋</button>
+              <button id="zoomOutBtn" class="btn btn-sm">－</button>
+              <button id="resetViewBtn" class="btn btn-sm">重置视角</button>
+            </div>
+          </div>
+
+          <div id="gridStageWrap" class="stage-canvas-wrap">
+            <svg id="citySvg"></svg>
+            <div class="grid-legend">
+              <span class="leg-item"><i class="leg-swatch" style="background:#eab308;"></i>奇观/主城</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#38bdf8;"></i>民居</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#14b8a6;"></i>文化/泉水/绿洲</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#a855f7;"></i>工坊</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#f97316;"></i>矿场/资源/商铺</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#22c55e;border:1px solid #fff;"></i>本步新增/新扩地</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:#f59e0b;border:1px solid #fff;"></i>本步升级</span>
+            </div>
+            <div id="gridTooltip" class="grid-tooltip"></div>
+          </div>
+
+          <div id="noteStageWrap" class="note-stage" style="display:none;"></div>
+        </section>
+
+        <!-- Right Inspector (Diff Checklist + Building Summary) -->
+        <aside id="inspectorPane" class="inspector-pane"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ATLANTIS ==================== -->
+    <section id="tab-atlantis" class="tab-panel">
+      <div class="doc-wrap">
+        <div class="doc-inner">
+          <div class="hero-banner" style="background:linear-gradient(135deg,#0f172a 0%,#0e7490 65%,#0284c7 100%);">
+            <div class="banner-info">
+              <div class="banner-name">🌊 亚特兰蒂斯之战（Battle for Atlantis）战术指挥台</div>
+              <div class="banner-pills">
+                <span class="banner-pill">个人满奖：1,400 分</span>
+                <span class="banner-pill">联盟满奖：28,000 分</span>
+                <span class="banner-pill">清全出生岛：151 体力</span>
+                <span class="banner-pill">核心法则：参与分远大于排名分</span>
+              </div>
+            </div>
+            <div>
+              <a class="btn" id="atlantisPdfBtn" href="../guides/亚特兰蒂斯之战-完整战术手册.pdf" target="_blank">📄 打开完整 5 页战术 PDF</a>
+            </div>
+          </div>
+
+          <div class="map-grid">
+            <div class="map-card">
+              <img id="atlantisImg1" src="../assets/atlantis/image7.jpg" alt="亚特兰蒂斯出生岛全图" data-zoom="../assets/atlantis/image7.jpg" />
+              <p>出生岛全图（X1–X30，点击放大）· 开局 51 体力锁死皇宫侧翼 X7→X14→X15→X6/X16→X25→X26/X24/X27</p>
+            </div>
+            <div class="map-card">
+              <img id="atlantisImg2" src="../assets/atlantis/image16.jpg" alt="跨海通道图" data-zoom="../assets/atlantis/image16.jpg" />
+              <p>岛屿间跨海通道（点击放大）· X21-X30—Y26-Y25 与 X22-X29—Y27-Y24</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">据点胜利点（VP）与驻防槽位速查表</div>
+              <div class="card-sub">击破单槽即得 1/10 小时产量的即时 VP</div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>据点类型</th><th>驻防槽</th><th>每小时 VP</th><th>占岛收益比</th><th>战术定位与解锁</th></tr></thead>
+              <tbody>
+                <tr><td><strong>大本营 Home Base</strong></td><td>无</td><td>300</td><td>6%</td><td>不可攻击</td></tr>
+                <tr><td><strong>门楼 Gatehouse</strong></td><td>3</td><td>60</td><td>6%</td><td>每岛外围 5 座；极易反切，进攻需速穿</td></tr>
+                <tr><td><strong>海神殿 Sea Shrine</strong></td><td>5</td><td>100</td><td>34%</td><td>每岛 17 座；后排 X1–X5 7天稳拿 3,360 VP/体力</td></tr>
+                <tr><td><strong>贵族府邸 Noble House</strong></td><td>7</td><td>300</td><td>36%</td><td>每岛 6 座；内岛核心收益</td></tr>
+                <tr><td><strong>皇宫 Royal Palace</strong></td><td>9</td><td>900</td><td>18%</td><td>每岛 1 座；出生岛最高单点</td></tr>
+                <tr><td><strong>海神塔 Triton Tower</strong></td><td>7</td><td>600</td><td>63% (中岛)</td><td>中央岛外围 20 座，中期解锁；占己侧 5 座即 +60% VP</td></tr>
+                <tr><td><strong>波塞冬宝库 Poseidon Vault</strong></td><td>9</td><td>1,800</td><td>37% (中岛)</td><td>中央岛核心 4 座，最后 3 天解锁</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hub-grid">
+            <div class="card">
+              <div class="card-head"><div class="card-title">⚡ 行动积分与损耗公式</div></div>
+              <ul style="padding-left:18px;font-size:13px;line-height:1.7;">
+                <li><strong>进攻</strong>：15 分 / 1 体力（无论胜负）；进攻方吃战斗伤 + <strong>20% 固定损耗</strong>，防守方吃战斗伤 + <strong>4%×进攻人数</strong></li>
+                <li><strong>修复</strong>：5 分（派 5 英雄，默认 2h，2 人协修最短 1h）→ 完工后该槽获 <strong>1h 免战护盾（修盾锁点！）</strong></li>
+                <li><strong>医疗包</strong>：2 分/人（可奶盟友驻防）；被动回血 <strong>15%/小时</strong>（空血回满约 6.5h）</li>
+                <li><strong>撤防陷阱</strong>：据点有任何破损槽时撤防会变「遗弃」，修完前无法重新驻防！</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-head"><div class="card-title">🎯 四阶段与咽喉铁律</div></div>
+              <ul style="padding-left:18px;font-size:13px;line-height:1.7;">
+                <li><strong>中低战分工</strong>：承包空槽速占、修复、先手磨血让中坚补刀（10 体力可多打 1–2 槽）</li>
+                <li><strong>防守诱饵</strong>：7/9 槽大点留 1 空槽诱敌速占，随即修复白嫖分 + 触发 1h 修盾锁点</li>
+                <li><strong>半推最稳</strong>：切忌孤军推到底耗空血量；半推（5–10 点）留兵驻防逼敌亏换</li>
+                <li><strong>三大生死咽喉</strong>：<code>X22 / X23 / X24</code> 辐射全岛腹地，必须重兵+医疗包+修盾死守！</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MY ROSTER & LIBRARY ==================== -->
+    <section id="tab-roster" class="tab-panel">
+      <div class="doc-wrap">
+        <div class="doc-inner">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">⭐ 我的英雄池总览（按颜色分布 — 方便排查寻宝/历史战役短板）</div>
+              <div style="display:flex;gap:8px;">
+                <button id="exportRosterBtn" class="btn btn-sm">⬇️ 导出收藏备份 JSON</button>
+                <button id="clearRosterBtn" class="btn btn-sm">清空收藏</button>
+              </div>
+            </div>
+            <div id="rosterMatrix" class="roster-matrix"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">📚 本地资料库快捷入口（Excel / 攻略 PDF）</div>
+              <div class="card-sub">所有文件均保存在本地工作区 heroes-of-history 目录</div>
+            </div>
+            <div class="hub-grid" id="libraryLinks">
+              <a class="btn" data-rel-href="Heroes_of_History_5星与4星英雄配装与圣物总表.xlsx" href="../Heroes_of_History_5星与4星英雄配装与圣物总表.xlsx" download>📊 下载/打开 5★+4★ 配装与圣物总表.xlsx</a>
+              <a class="btn" data-rel-href="guides/亚特兰蒂斯之战-完整战术手册.pdf" href="../guides/亚特兰蒂斯之战-完整战术手册.pdf" target="_blank">🌊 亚特兰蒂斯之战-完整战术手册.pdf</a>
+              <a class="btn" data-rel-href="guides/盟友文化-全文明目标上限与排期总览.pdf" href="../guides/盟友文化-全文明目标上限与排期总览.pdf" target="_blank">🏛️ 盟友文化-全文明上限与排期总览.pdf</a>
+              <a class="btn" data-rel-href="guides/盟友文化-玛雅萨伊尔宫(Sayil%20Palace)速通攻略.pdf" href="../guides/盟友文化-玛雅萨伊尔宫(Sayil%20Palace)速通攻略.pdf" target="_blank">🌿 玛雅·萨伊尔宫 (12/17–12/22) 速通 PDF</a>
+              <a class="btn" data-rel-href="guides/盟友文化-阿拉伯佩特拉(Petra)速通攻略.pdf" href="../guides/盟友文化-阿拉伯佩特拉(Petra)速通攻略.pdf" target="_blank">🏜️ 阿拉伯·佩特拉 (12/24–12/29) 速通 PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="passcodeOverlay" class="passcode-overlay" style="display:none;">
+    <div class="passcode-box">
+      <div class="brand-badge" style="display:inline-block;margin-bottom:8px;">HoH 联盟内部站</div>
+      <h2>请输入联盟访问口令</h2>
+      <p>本攻略站仅限联盟内部交流使用，输入一次后浏览器会自动记住。</p>
+      <form id="passcodeForm" style="display:flex;gap:8px;margin-top:14px;">
+        <input id="passcodeInput" class="input" type="password" placeholder="输入访问口令..." autocomplete="off" style="flex:1;" />
+        <button class="btn btn-primary" type="submit">进入工作站</button>
+      </form>
+      <div id="passcodeErr" style="color:#dc2626;font-size:12px;margin-top:8px;min-height:18px;"></div>
+    </div>
+  </div>
+  <div id="lightbox" class="lightbox"><img id="lightboxImg" src="" alt="" /></div>
+  <script src="./app.js"></script>
+</body>
+</html>

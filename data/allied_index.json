@@ -1,0 +1,234 @@
+{
+  "calendar": [
+    {
+      "endAt": "2026-10-06T12:00:00",
+      "id": 3537577,
+      "inGameDefinitionId": "event.EventCity_China_TerracottaArmy",
+      "startAt": "2026-10-01T12:00:00"
+    },
+    {
+      "endAt": "2026-10-13T12:00:00",
+      "id": 3593986,
+      "inGameDefinitionId": "event.EventCity_Mayas_Tikal",
+      "startAt": "2026-10-08T12:00:00"
+    },
+    {
+      "endAt": "2026-10-13T12:00:00",
+      "id": 3593984,
+      "inGameDefinitionId": "event.EventCity_Ithaka_PenelopesHearth",
+      "startAt": "2026-10-08T12:00:00"
+    },
+    {
+      "endAt": "2026-10-20T12:00:00",
+      "id": 3655616,
+      "inGameDefinitionId": "event.EventCity_Arabia_Petra",
+      "startAt": "2026-10-15T12:00:00"
+    },
+    {
+      "endAt": "2026-10-27T12:00:00",
+      "id": 3706875,
+      "inGameDefinitionId": "event.EventCity_Vikings_DragonshipEllida",
+      "startAt": "2026-10-22T12:00:00"
+    },
+    {
+      "endAt": "2026-11-03T12:00:00",
+      "id": 3748839,
+      "inGameDefinitionId": "event.EventCity_Egypt_GreatSphinx",
+      "startAt": "2026-10-29T12:00:00"
+    },
+    {
+      "endAt": "2026-11-10T12:00:00",
+      "id": 3799430,
+      "inGameDefinitionId": "event.EventCity_China_ForbiddenCity",
+      "startAt": "2026-11-05T12:00:00"
+    },
+    {
+      "endAt": "2026-11-17T12:00:00",
+      "id": 3843729,
+      "inGameDefinitionId": "event.EventCity_Mayas_ChichenItza",
+      "startAt": "2026-11-12T12:00:00"
+    },
+    {
+      "endAt": "2026-11-24T12:00:00",
+      "id": 3883544,
+      "inGameDefinitionId": "event.EventCity_Arabia_Petra",
+      "startAt": "2026-11-19T12:00:00"
+    },
+    {
+      "endAt": "2026-12-01T12:00:00",
+      "id": 3927440,
+      "inGameDefinitionId": "event.EventCity_Vikings_Valhalla",
+      "startAt": "2026-11-26T12:00:00"
+    },
+    {
+      "endAt": "2026-12-08T12:00:00",
+      "id": 3970596,
+      "inGameDefinitionId": "event.EventCity_Egypt_AbuSimbel",
+      "startAt": "2026-12-03T12:00:00"
+    },
+    {
+      "endAt": "2026-12-15T12:00:00",
+      "id": 4017759,
+      "inGameDefinitionId": "event.EventCity_China_GreatWall",
+      "startAt": "2026-12-10T12:00:00"
+    },
+    {
+      "endAt": "2026-12-22T12:00:00",
+      "id": 4057601,
+      "inGameDefinitionId": "event.EventCity_Mayas_SayilPalace",
+      "startAt": "2026-12-17T12:00:00"
+    },
+    {
+      "endAt": "2026-12-29T12:00:00",
+      "id": 4094317,
+      "inGameDefinitionId": "event.EventCity_Arabia_Petra",
+      "startAt": "2026-12-24T12:00:00"
+    }
+  ],
+  "strategies": [
+    {
+      "slug": "arabia_petra_petra",
+      "name": "Petra",
+      "title": "Petra Guide (v1.01)",
+      "cityId": "Arabia_Petra",
+      "author": "Dagorad",
+      "updatedAt": "2026-03-25",
+      "stepCount": 81
+    },
+    {
+      "slug": "egypt_abu_simbel",
+      "name": "Abu Simbel",
+      "title": "Abu Simbel Guide (v1.01 Live)",
+      "cityId": "Egypt",
+      "author": "Dagorad",
+      "updatedAt": "2026-07-21",
+      "stepCount": 50
+    },
+    {
+      "slug": "mayas_sayilpalace_sayil_palace",
+      "name": "Sayil Palace",
+      "title": "Sayil Palace (Beta)",
+      "cityId": "Mayas_SayilPalace",
+      "author": "Dagorad",
+      "updatedAt": "2026-03-12",
+      "stepCount": 68
+    },
+    {
+      "slug": "egypt_cheops_pyramid",
+      "name": "Cheops Pyramid",
+      "title": "Cheops Pyramid (v1.0) (Live)",
+      "cityId": "Egypt",
+      "author": "Dagorad",
+      "updatedAt": "2026-07-21",
+      "stepCount": 63
+    },
+    {
+      "slug": "egypt_great_sphinx",
+      "name": "Great Sphinx",
+      "title": "Great Sphinx (v1.01) (Beta)",
+      "cityId": "Egypt",
+      "author": "Dagorad",
+      "updatedAt": "2026-07-21",
+      "stepCount": 52
+    },
+    {
+      "slug": "mayas_tikal_tikal",
+      "name": "Tikal",
+      "title": "Tikal (Beta) ",
+      "cityId": "Mayas_Tikal",
+      "author": "Dagorad",
+      "updatedAt": "2026-04-15",
+      "stepCount": 64
+    },
+    {
+      "slug": "vikings_dragonship_ellida",
+      "name": "Dragonship Ellida",
+      "title": "Dragonship Ellida",
+      "cityId": "Vikings",
+      "author": "Dagorad",
+      "updatedAt": "2026-03-31",
+      "stepCount": 62
+    },
+    {
+      "slug": "china_forbidden_city",
+      "name": "Forbidden City",
+      "title": "Forbidden City",
+      "cityId": "China",
+      "author": "Dagorad",
+      "updatedAt": "2026-04-09",
+      "stepCount": 48
+    },
+    {
+      "slug": "mayas_chichenitza_chichen_itza",
+      "name": "Chichen Itza",
+      "title": "Chichen Itza (Beta)",
+      "cityId": "Mayas_ChichenItza",
+      "author": "Dagorad",
+      "updatedAt": "2026-04-21",
+      "stepCount": 62
+    },
+    {
+      "slug": "vikings_valhalla",
+      "name": "Valhalla",
+      "title": "Valhalla",
+      "cityId": "Vikings",
+      "author": "Dagorad",
+      "updatedAt": "2026-04-28",
+      "stepCount": 62
+    },
+    {
+      "slug": "vikings_yggdrasil",
+      "name": "Yggdrasil",
+      "title": "Yggdrasil",
+      "cityId": "Vikings",
+      "author": "Dagorad",
+      "updatedAt": "2026-04-28",
+      "stepCount": 62
+    },
+    {
+      "slug": "china_great_wall",
+      "name": "Great Wall",
+      "title": "Great Wall (Beta)",
+      "cityId": "China",
+      "author": "Dagorad",
+      "updatedAt": "2026-05-14",
+      "stepCount": 46
+    },
+    {
+      "slug": "china_terracotta_army",
+      "name": "Terracotta Army",
+      "title": "Terracotta Army (Beta)",
+      "cityId": "China",
+      "author": "Dagorad",
+      "updatedAt": "2026-06-17",
+      "stepCount": 52
+    },
+    {
+      "slug": "ithaka_ithaca",
+      "name": "Ithaca",
+      "title": "Penelope's Hearth 2.0",
+      "cityId": "Ithaka",
+      "author": "Dagorad",
+      "updatedAt": "2026-07-24",
+      "stepCount": 53
+    },
+    {
+      "slug": "ancientegyptevent_horus_temple",
+      "name": "Horus Temple",
+      "title": "Horus Temple (Live)",
+      "cityId": "AncientEgyptEvent",
+      "author": "Dagorad",
+      "updatedAt": "2026-09-16",
+      "stepCount": 46
+    },
+    {
+      "slug": "ancientegyptevent_horus_temple_premium",
+      "name": "Horus Temple Premium",
+      "title": "Horus Temple (+2 tiles) (Live)",
+      "cityId": "AncientEgyptEvent",
+      "author": "Dagorad",
+      "updatedAt": "2026-09-16",
+      "stepCount": 55
+    }
+  ]
+}
