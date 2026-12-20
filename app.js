@@ -398,10 +398,11 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🏛️ 万神殿天赋树推荐 (Pantheon Tree)</div>
-          <div class="card-sub">每行推荐点选带 ✓ 的 2 项天赋</div>
+          <div class="card-title">🏛️ 万神殿天赋树推荐 (Pantheon Tree · YouTube 实测校准版)</div>
+          <div class="card-sub">结合 TazzDevilTV 实测与 1.53 改版修正原站误配</div>
         </div>
         ${pantheonHtml || '<div style="color:#64748b;">暂无万神殿数据</div>'}
+        ${h.pantheonNote ? `<div class="desc-callout" style="margin-top:9px;border-left-color:#059669;background:#ecfdf5;color:#065f46;font-size:12.5px;"><strong>✓ 实测校准说明：</strong>${esc(h.pantheonNote)}</div>` : ""}
       </div>
     </div>`;
 
